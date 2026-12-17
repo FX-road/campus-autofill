@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>网申自动填充测试夹具</title>
+  <style>
+    body { font-family: sans-serif; max-width: 980px; margin: 20px auto; padding: 0 16px; }
+    h2 { border-left: 4px solid #2563eb; padding-left: 8px; margin-top: 28px; }
+    .row { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 210px; }
+    .repeat-container { border: 1px solid #ddd; padding: 10px; }
+    .repeat-row { display: flex; flex-wrap: wrap; gap: 12px; border-bottom: 1px dashed #ddd; padding: 8px 0; }
+    textarea { width: 420px; height: 70px; }
+    .note { color: #888; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>模拟校招网申表单</h1>
+  <p class="note">本页面只用于测试扩展：收到窗口消息后自动填充，不提交任何内容。</p>
+
+  <form id="application" onsubmit="return false">
+    <h2>基本信息</h2>
+    <div class="row">
+      <div class="field"><label for="name">姓名</label><input id="name" name="candidateName"></div>
+      <div class="field"><label for="phone">手机号码</label><input id="phone" name="mobilePhone"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="email">电子邮箱</label><input id="email" type="email" name="email"></div>
+      <div class="field"><label for="birth">出生日期</label><input id="birth" type="date" name="birthday"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>性别</label>
+        <div role="radiogroup" aria-label="性别">
+          <label><input type="radio" name="gender" value="male">男</label>
+          <label><input type="radio" name="gender" value="female">女</label>
+        </div>
+      </div>
+      <div class="field"><label for="political">政治面貌</label>
+        <select id="political">
+          <option value="">请选择</option>
+          <option>中共党员</option>
+          <option>共青团员</option>
+          <option>群众</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="city">现居城市</label><input id="city"></div>
+      <div class="field"><label for="address">通讯地址</label><input id="address"></div>
+    </div>
+    <div class="field"><label for="night">是否接受夜班</label>
+      <select id="night"><option value="">请选择</option><option>是</option><option>否</option></select>
+    </div>
+    <div class="field"><label for="adjust">是否服从调剂</label>
+      <div role="radiogroup" aria-label="是否服从调剂">
+        <label><input type="radio" name="adjust" value="yes">是</label>
+        <label><input type="radio" name="adjust" value="no">否</label>
+      </div>
+    </div>
+    <div class="field"><label for="intro">自我评价</label><textarea id="intro"></textarea></div>
+
+    <h2>教育经历</h2>
+    <div class="repeat-container" id="eduList">
+      <div class="repeat-row" data-role="edu">
+        <div class="field"><label>学校名称</label><input class="school"></div>
+        <div class="field"><label>专业</label><input class="major"></div>
+        <div class="field"><label>学历</label>
+          <select class="degree"><option value="">请选择</option><option>大专</option><option>本科</option><option>硕士</option></select>
+        </div>
+        <div class="field"><label>开始时间</label><input class="start" placeholder="YYYY-MM"></div>
+        <div class="field"><label>结束时间</label><input class="end" placeholder="YYYY-MM"></div>
+      </div>
+      <div class="repeat-row" data-role="edu">
+        <div class="field"><label>学校名称</label><input class="school"></div>
+        <div class="field"><label>专业</label><input class="major"></div>
+        <div class="field"><label>学历</label>
+          <select class="degree"><option value="">请选择</option><option>大专</option><option>本科</option><option>硕士</option></select>
+        </div>
+        <div class="field"><label>开始时间</label><input class="start" placeholder="YYYY-MM"></div>
+        <div class="field"><label>结束时间</label><input class="end" placeholder="YYYY-MM"></div>
+      </div>
+    </div>
+
+    <h2>项目经历</h2>
+    <div id="projList">
+      <div class="repeat-row" data-role="proj">
+        <div class="field"><label>项目名称</label><input class="pname"></div>
+        <div class="field"><label>担任角色</label><input class="prole"></div>
+        <div class="field"><label>技术栈</label><input class="ptech"></div>
+        <div class="field"><label>项目描述</label><textarea class="pdesc"></textarea></div>
+        <div class="field"><label>开始时间</label><input class="pstart" placeholder="YYYY-MM"></div>
+        <div class="field"><label>结束时间</label><input class="pend" placeholder="YYYY-MM"></div>
+      </div>
+      <div class="repeat-row" data-role="proj">
+        <div class="field"><label>项目名称</label><input class="pname"></div>
+        <div class="field"><label>担任角色</label><input class="prole"></div>
+        <div class="field"><label>技术栈</label><input class="ptech"></div>
+        <div class="field"><label>项目描述</label><textarea class="pdesc"></textarea></div>
+        <div class="field"><label>开始时间</label><input class="pstart" placeholder="YYYY-MM"></div>
+        <div class="field"><label>结束时间</label><input class="pend" placeholder="YYYY-MM"></div>
+      </div>
+    </div>
+
+    <h2>实习经历</h2>
+    <div id="internList">
+      <div class="repeat-row" data-role="intern">
+        <div class="field"><label>单位名称</label><input class="company"></div>
+        <div class="field"><label>岗位</label><input class="position"></div>
+        <div class="field"><label>工作内容</label><textarea class="idesc"></textarea></div>
+        <div class="field"><label>开始时间</label><input class="istart" placeholder="YYYY-MM"></div>
+        <div class="field"><label>结束时间</label><input class="iend" placeholder="YYYY-MM"></div>
+        <div class="field"><label>是否接受夜班</label><select class="nightIn"><option value="">请选择</option><option>是</option><option>否</option></select></div>
+      </div>
+    </div>
+
+    <h2>技能与附件</h2>
+    <div class="field"><label for="skills">专业技能</label><textarea id="skills"></textarea></div>
+    <div class="field"><label for="english">英语水平</label><input id="english"></div>
+    <div class="field"><label for="resume">简历附件</label><input id="resume" type="file"></div>
+    <label><input type="checkbox" id="agree"> 我已阅读并同意《个人信息处理授权书》</label>
+  </form>
+
+  <script>
+  (function () {
+    window.__testProfile = {
+      version: 1,
+      basic: {
+        name: '测试同学', gender: '女', birthDate: '2003-05-01', phone: '13800000001', email: 'test@example.com',
+        politicalStatus: '共青团员', currentCity: '郑州', address: '郑州市测试路 1 号',
+        wechat: '', qq: '', ethnicity: '汉族', nativePlace: '', studentOrigin: '', hukou: '', hukouType: '',
+        height: '', weight: '', maritalStatus: '', healthStatus: '', nationality: '',
+        emergencyContact: '', emergencyPhone: '', emergencyRelation: ''
+      },
+      job: { intention: '测试岗位', expectedCity: '郑州', expectedSalary: '', availableTime: '', internshipDuration: '', internDays: '', acceptAdjust: '是', channel: '', referral: '', travel: '', relocate: '' },
+      educations: [
+        { school: '示例大学', major: '计算机科学与技术', degree: '本科', startDate: '2023-09', endDate: '2027-06', gpa: '', rank: '', fullTime: '全日制', city: '', courses: '' },
+        { school: '示例学院', major: '软件技术', degree: '大专', startDate: '2020-09', endDate: '2023-06', gpa: '', rank: '', fullTime: '', city: '', courses: '' }
+      ],
+      internships: [
+        { company: '示例科技有限公司', department: '研发部', position: '开发实习生', companyType: '', industry: '', city: '郑州', startDate: '2025-07', endDate: '2025-09', description: '负责接口开发与单元测试。' }
+      ],
+      projects: [
+        { name: '校园二手平台', role: '后端负责人', tech: 'Spring Boot / MySQL', link: '', startDate: '2025-03', endDate: '2025-06', description: '负责订单模块设计与缓存优化。' },
+        { name: '日志分析工具', role: '个人项目', tech: 'Python / Flask', link: '', startDate: '2024-11', endDate: '2024-12', description: '统计日志 Top 报错。' }
+      ],
+      campus: [], awards: [],
+      skills: { languages: 'CET-4（560）', certificates: '', skills: 'Java、Spring Boot、MySQL', hobbies: '', selfIntro: '学习能力强，注重测试与文档。', careerPlan: '', motivation: '' },
+      custom: [ { label: '是否接受夜班', value: '否' } ]
+    };
+
+    window.__received = [];
+    window.addEventListener('message', function (e) {
+      const d = e.data;
+      if (!d || d.__campusAutofill !== true) return;
+      window.__received.push(d.type);
+      if (d.type === 'CAF_FILL_RESULT') {
+        if (!window.__testResult) {
+          window.__testResult = { report: d.report, snapshot: snapshot() };
+          // 第二次填充：默认不覆盖已有内容
+          const p2 = JSON.parse(JSON.stringify(window.__testProfile));
+          p2.basic.name = '不应覆盖';
+          window.postMessage({ __campusAutofill: true, type: 'CAF_FILL', profile: p2, options: {} }, '*');
+        } else if (!window.__testResult2) {
+          window.__testResult2 = { report: d.report, snapshot: snapshot() };
+          // 第三次填充：显式覆盖
+          const p3 = JSON.parse(JSON.stringify(window.__testProfile));
+          p3.basic.name = '覆盖同学';
+          window.postMessage({ __campusAutofill: true, type: 'CAF_FILL', profile: p3, options: { overwrite: true } }, '*');
+        } else if (!window.__testResult3) {
+          window.__testResult3 = { report: d.report, snapshot: snapshot() };
+        }
+      }
+    });
+
+    function snapshot() {
+      const val = (sel) => {
+        const el = document.querySelector(sel);
+        if (!el) return null;
+        if (el.type === 'radio') return el.value;
+        if (el.type === 'checkbox') return el.checked;
+        return el.value;
+      };
+      const rows = (role, fields) => [...document.querySelectorAll('[data-role="' + role + '"]')].map(r => {
+        const o = {};
+        for (const f of fields) { const el = r.querySelector('.' + f); o[f] = el ? el.value : null; }
+        return o;
+      });
+      return {
+        name: val('#name'), phone: val('#phone'), email: val('#email'), birth: val('#birth'),
+        gender: val('input[name="gender"]:checked'), political: val('#political'),
+        city: val('#city'), address: val('#address'), night: val('#night'),
+        adjust: val('input[name="adjust"]:checked'),
+        intro: val('#intro'), skills: val('#skills'), english: val('#english'),
+        agree: val('#agree'),
+        edu: rows('edu', ['school', 'major', 'degree', 'start', 'end']),
+        proj: rows('proj', ['pname', 'prole', 'ptech', 'pdesc', 'pstart', 'pend']),
+        intern: rows('intern', ['company', 'position', 'idesc', 'istart', 'iend'])
+      };
+    }
+
+    let sent = false;
+    function sendFill() {
+      if (sent) return;
+      sent = true;
+      window.postMessage({ __campusAutofill: true, type: 'CAF_FILL', profile: window.__testProfile, options: {} }, '*');
+    }
+    window.addEventListener('message', function (e) {
+      const d = e.data;
+      if (d && d.__campusAutofill === true && d.type === 'CAF_READY') sendFill();
+    });
+    // 内容脚本可能早于或晚于该脚本就绪，兜底定时触发
+    setTimeout(sendFill, 2500);
+  })();
+  </script>
+</body>
+</html>

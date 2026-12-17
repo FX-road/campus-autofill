@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "basic": {
+    "name": "示例同学",
+    "gender": "男",
+    "birthDate": "2003-05-01",
+    "phone": "13800000000",
+    "email": "example@example.com",
+    "idCard": "",
+    "politicalStatus": "共青团员",
+    "ethnicity": "汉族",
+    "nativePlace": "河南郑州",
+    "studentOrigin": "河南郑州",
+    "hukou": "河南省郑州市",
+    "hukouType": "城镇",
+    "address": "河南省郑州市示例街道 1 号",
+    "currentCity": "郑州",
+    "height": "175",
+    "weight": "65",
+    "wechat": "example_wx",
+    "qq": "100000000",
+    "emergencyContact": "示例家长",
+    "emergencyPhone": "13900000000",
+    "emergencyRelation": "父子",
+    "maritalStatus": "未婚",
+    "healthStatus": "健康",
+    "nationality": "中国"
+  },
+  "job": {
+    "intention": "Java 后端开发工程师",
+    "expectedCity": "郑州,北京,上海",
+    "expectedSalary": "8k-12k",
+    "availableTime": "2027-07",
+    "internshipDuration": "3 个月",
+    "internDays": "5 天",
+    "acceptAdjust": "是",
+    "channel": "学校就业信息网",
+    "referral": "",
+    "travel": "是",
+    "relocate": "是"
+  },
+  "educations": [
+    {
+      "school": "示例大学",
+      "major": "计算机科学与技术",
+      "degree": "本科",
+      "startDate": "2023-09",
+      "endDate": "2027-06",
+      "gpa": "3.6/4.0",
+      "rank": "前 15%",
+      "fullTime": "全日制",
+      "city": "郑州",
+      "courses": "数据结构、操作系统、计算机网络、数据库原理"
+    },
+    {
+      "school": "示例职业技术学院",
+      "major": "软件技术",
+      "degree": "大专",
+      "startDate": "2020-09",
+      "endDate": "2023-06",
+      "gpa": "3.5/4.0",
+      "rank": "前 10%",
+      "fullTime": "全日制",
+      "city": "郑州",
+      "courses": "Java 程序设计、Web 前端基础"
+    }
+  ],
+  "internships": [
+    {
+      "company": "示例科技有限公司",
+      "department": "后端研发部",
+      "position": "Java 开发实习生",
+      "companyType": "民营",
+      "industry": "互联网",
+      "city": "郑州",
+      "startDate": "2025-07",
+      "endDate": "2025-09",
+      "description": "参与订单服务接口开发，负责分页查询与缓存优化，编写接口文档和单元测试。"
+    },
+    {
+      "company": "示例软件有限公司",
+      "department": "平台组",
+      "position": "测试实习生",
+      "companyType": "民营",
+      "industry": "软件服务",
+      "city": "郑州",
+      "startDate": "2024-07",
+      "endDate": "2024-08",
+      "description": "使用 Postman 对登录、权限模块做接口回归测试，整理缺陷清单。"
+    }
+  ],
+  "projects": [
+    {
+      "name": "校园二手交易平台",
+      "role": "后端负责人",
+      "tech": "Spring Boot、MySQL、Redis、MyBatis",
+      "link": "https://example.com/project",
+      "startDate": "2025-03",
+      "endDate": "2025-06",
+      "description": "负责商品与订单模块设计，实现 JWT 登录、图片上传与订单状态流转，使用 Redis 缓存热点商品。"
+    },
+    {
+      "name": "日志分析小工具",
+      "role": "个人项目",
+      "tech": "Python、Flask",
+      "link": "",
+      "startDate": "2024-11",
+      "endDate": "2024-12",
+      "description": "按关键字和级别统计服务器日志，输出 Top 报错与时间趋势。"
+    }
+  ],
+  "campus": [
+    {
+      "organization": "计算机学院学生会",
+      "role": "技术部干事",
+      "startDate": "2023-10",
+      "endDate": "2024-06",
+      "description": "维护学院活动报名页面，组织两次编程分享活动。"
+    }
+  ],
+  "awards": [
+    {
+      "name": "校级一等奖学金",
+      "date": "2024-11",
+      "level": "校级",
+      "description": "2023-2024 学年综合测评专业前 10%。"
+    }
+  ],
+  "skills": {
+    "languages": "CET-4（560）",
+    "certificates": "计算机二级（Java）",
+    "skills": "Java、Spring Boot、MySQL、Redis、Git、Linux 基础",
+    "hobbies": "篮球、开源项目",
+    "selfIntro": "学习能力强，能快速定位问题；有后端项目与实习经验，习惯写文档和测试。",
+    "careerPlan": "先在后端开发岗位打牢基础，两年内独立负责核心模块，长期向架构方向发展。",
+    "motivation": "认同贵司在行业的长期投入，希望在后端方向把项目经验转化为实际产出。"
+  },
+  "custom": [
+    { "label": "是否接受夜班", "value": "否" },
+    { "label": "是否接受倒班", "value": "否" }
+  ]
+}

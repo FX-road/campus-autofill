@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  width: 380px;
+  margin: 0;
+  padding: 14px;
+  font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 13px;
+  color: #1f2937;
+  background: #f8fafc;
+}
+.head { margin-bottom: 10px; }
+.brand { font-size: 15px; font-weight: 700; color: #111827; }
+.sub { font-size: 11px; color: #6b7280; margin-top: 2px; }
+.profile-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.name { font-weight: 600; font-size: 14px; color: #0f172a; }
+.meta { font-size: 12px; color: #64748b; margin-top: 3px; line-height: 1.5; word-break: break-all; }
+.opt { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: #475569; margin-bottom: 10px; }
+.opt input { margin-top: 2px; }
+.actions { display: flex; flex-direction: column; gap: 7px; }
+.btn {
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.btn:hover { filter: brightness(0.97); }
+.btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; font-weight: 600; }
+.btn.ghost { background: transparent; border-style: dashed; color: #475569; }
+.status { margin-top: 10px; font-size: 12px; line-height: 1.6; color: #334155; white-space: pre-wrap; }
+.status.err { color: #b45309; }
+.status.ok { color: #15803d; }
+.diag {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.diag-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 10px;
+  background: #f1f5f9;
+  font-weight: 600;
+  font-size: 12px;
+}
+.link { border: 0; background: none; color: #2563eb; cursor: pointer; font-size: 12px; }
+.diag-body { max-height: 180px; overflow: auto; padding: 8px 10px; font-size: 12px; line-height: 1.7; }
+.diag-body .row { padding: 2px 0; border-bottom: 1px dashed #f1f5f9; word-break: break-all; }
+.diag-body .tag { display: inline-block; background: #f1f5f9; color: #64748b; font-size: 10px; padding: 0 4px; border-radius: 3px; margin-right: 4px; }
+.diag-body .empty { color: #15803d; }
+.tip { margin-top: 10px; font-size: 11px; color: #94a3b8; line-height: 1.6; }

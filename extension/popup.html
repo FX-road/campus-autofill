@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>校招网申自动填充</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand">校招网申自动填充</div>
+    <div class="sub">资料只保存在本浏览器，不联网上传</div>
+  </header>
+
+  <section class="profile-card" id="profileCard">
+    <div class="name" id="pName">尚未配置资料</div>
+    <div class="meta" id="pMeta">点击下方「资料管理」填写或导入 JSON 资料包</div>
+  </section>
+
+  <label class="opt">
+    <input type="checkbox" id="overwrite">
+    <span>覆盖页面里已有内容的字段（默认保留已填内容）</span>
+  </label>
+
+  <div class="actions">
+    <button id="btnFill" class="btn primary">一键填充当前页面</button>
+    <button id="btnScan" class="btn">扫描当前页字段</button>
+    <button id="btnOptions" class="btn ghost">资料管理</button>
+  </div>
+
+  <div id="status" class="status"></div>
+
+  <section id="diag" class="diag" hidden>
+    <div class="diag-head">
+      <span>字段诊断</span>
+      <button id="diagClose" class="link">关闭</button>
+    </div>
+    <div id="diagBody" class="diag-body"></div>
+  </section>
+
+  <div class="tip">
+    用法：在网申页面点击「一键填充」，检查后用招聘系统自身的提交按钮提交。多段经历请先在页面点「添加」再点填充。快捷键没有，重复点击即可。
+  </div>
+
+  <script src="profile-schema.js"></script>
+  <script src="seed-client.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

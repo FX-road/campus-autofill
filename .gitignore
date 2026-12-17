@@ -1,0 +1,10 @@
+.test-tmp/
+.resume-text/
+node_modules/
+*.log
+.DS_Store
+
+# 个人资料与生成的资料包，禁止提交
+extension/profile.local.json
+campus-autofill-profile.json
+*.resume.json
