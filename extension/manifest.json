@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "校招网申自动填充",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "把简历里的基本信息、教育经历、实习、项目、技能等保存成本地资料，在校招网申页面一键填充，不自动提交。",
   "minimum_chrome_version": "100",
   "permissions": ["storage", "activeTab"],

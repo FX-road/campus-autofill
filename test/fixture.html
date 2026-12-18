@@ -113,6 +113,17 @@
       </div>
     </div>
 
+    <h2>荣誉奖项</h2>
+    <div id="awardSection">
+      <div class="award-card">
+        <div class="field"><label for="awardName1">奖项名称</label><input id="awardName1"></div>
+        <div class="field"><label for="awardDate1">获奖时间</label><input id="awardDate1" placeholder="YYYY-MM"></div>
+      </div>
+      <div class="award-card single">
+        <div class="field"><label for="awardName2">奖项名称</label><input id="awardName2"></div>
+      </div>
+    </div>
+
     <h2>技能与附件</h2>
     <div class="field"><label for="skills">专业技能</label><textarea id="skills"></textarea></div>
     <div class="field"><label for="english">英语水平</label><input id="english"></div>
@@ -143,7 +154,11 @@
         { name: '校园二手平台', role: '后端负责人', tech: 'Spring Boot / MySQL', link: '', startDate: '2025-03', endDate: '2025-06', description: '负责订单模块设计与缓存优化。' },
         { name: '日志分析工具', role: '个人项目', tech: 'Python / Flask', link: '', startDate: '2024-11', endDate: '2024-12', description: '统计日志 Top 报错。' }
       ],
-      campus: [], awards: [],
+      campus: [],
+      awards: [
+        { name: '校级一等奖学金', date: '2024-11', level: '校级', description: '' },
+        { name: '优秀学生干部', date: '', level: '', description: '' }
+      ],
       skills: { languages: 'CET-4（560）', certificates: '', skills: 'Java、Spring Boot、MySQL', hobbies: '', selfIntro: '学习能力强，注重测试与文档。', careerPlan: '', motivation: '' },
       custom: [ { label: '是否接受夜班', value: '否' } ]
     };
@@ -192,6 +207,10 @@
         adjust: val('input[name="adjust"]:checked'),
         intro: val('#intro'), skills: val('#skills'), english: val('#english'),
         agree: val('#agree'),
+        awards: [
+          { name: val('#awardName1'), date: val('#awardDate1') },
+          { name: val('#awardName2') }
+        ],
         edu: rows('edu', ['school', 'major', 'degree', 'start', 'end']),
         proj: rows('proj', ['pname', 'prole', 'ptech', 'pdesc', 'pstart', 'pend']),
         intern: rows('intern', ['company', 'position', 'idesc', 'istart', 'iend'])

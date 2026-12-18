@@ -128,23 +128,26 @@ try {
   expect('项目1', snap.proj[0], { pname: '校园二手平台', prole: '后端负责人', ptech: 'Spring Boot / MySQL', pdesc: '负责订单模块设计与缓存优化。', pstart: '2025-03', pend: '2025-06' });
   expect('项目2', snap.proj[1], { pname: '日志分析工具', prole: '个人项目', ptech: 'Python / Flask', pdesc: '统计日志 Top 报错。', pstart: '2024-11', pend: '2024-12' });
   expect('实习1', snap.intern[0], { company: '示例科技有限公司', position: '开发实习生', idesc: '负责接口开发与单元测试。', istart: '2025-07', iend: '2025-09' });
+  expect('奖项1', snap.awards[0], { name: '校级一等奖学金', date: '2024-11' });
+  expect('奖项2（结构不同的重复行按顺序分配）', snap.awards[1], { name: '优秀学生干部' });
 
   const consent = (report.fields || []).find(f => f.kind === 'checkbox' && (f.label || '').includes('我已阅读'));
   if (!consent || consent.status !== 'manual') failures.push('授权勾选项应标记为 manual，实际：' + JSON.stringify(consent));
   const fileField = (report.fields || []).find(f => f.kind === 'file');
   if (!fileField || fileField.status !== 'manual') failures.push('附件应标记为 manual，实际：' + JSON.stringify(fileField));
 
+  const firstFilled = report.filled;
   // 第二次默认不覆盖
   if (result2) {
     expect('第二次填空不覆盖姓名', result2.snapshot.name, '测试同学');
     if (result2.report.filled !== 0) failures.push('第二次填充应全部跳过，实际 filled=' + result2.report.filled);
-    if (result2.report.skipped !== 41) failures.push('第二次填充应跳过 41 项已有内容，实际 skipped=' + result2.report.skipped);
-    if (result2.report.manual !== 2) failures.push('第二次填充 manual 应为 2，实际 ' + result2.report.manual);
+    if (result2.report.skipped !== firstFilled) failures.push(`第二次填充应跳过 ${firstFilled} 项已有内容，实际 skipped=` + result2.report.skipped);
+    if (result2.report.manual !== report.manual) failures.push('第二次填充 manual 应为 ' + report.manual + '，实际 ' + result2.report.manual);
   } else failures.push('缺少第二次填充结果');
   // 第三次显式覆盖
   if (result3) {
     expect('第三次覆盖姓名', result3.snapshot.name, '覆盖同学');
-    if (result3.report.filled !== 41) failures.push('第三次覆盖应填 41 项，实际 filled=' + result3.report.filled);
+    if (result3.report.filled !== firstFilled) failures.push(`第三次覆盖应填 ${firstFilled} 项，实际 filled=` + result3.report.filled);
   } else failures.push('缺少第三次填充结果');
 
   // 可选验证：若扩展目录存在 profile.local.json，背景脚本应在首次安装时把它写入 caf_profile

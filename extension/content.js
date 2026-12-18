@@ -479,12 +479,46 @@
             return s.sig === my.sig && s.cnt === my.cnt;
           });
           if (same.length >= 2 && same.length <= 60) {
-            d.row = { index: same.indexOf(node), count: same.length };
+            d.row = { index: same.indexOf(node), count: same.length, by: 'structure' };
             break;
           }
         }
         node = parent;
       }
+    }
+  }
+
+  function orderByDocument(a, b) {
+    if (a.el === b.el) return 0;
+    const pos = a.el.compareDocumentPosition(b.el);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  }
+
+  // 同一个资料键（如 projects.name）在页面上出现多次时，必须依次对应数组第 0、1、2…条。
+  // 动态新增行/组件包裹导致结构识别失败时，退化为按 DOM 顺序编号，避免所有行都填第 0 条。
+  function finalizeListRows(descs) {
+    const groups = new Map();
+    for (const d of descs) {
+      if (!d.finalKey || d.finalKey === 'custom') continue;
+      const dot = d.finalKey.lastIndexOf('.');
+      if (dot < 0) continue;
+      const col = d.finalKey.slice(0, dot);
+      if (!LIST_COLS.has(col)) continue;
+      if (!groups.has(d.finalKey)) groups.set(d.finalKey, []);
+      groups.get(d.finalKey).push(d);
+    }
+    for (const items of groups.values()) {
+      items.sort(orderByDocument);
+      if (items.length === 1) {
+        items[0].row = { index: 0, count: 1, by: 'single' };
+        continue;
+      }
+      const structural = items.map(d => (d.row && d.row.count >= 2 ? d.row.index : null));
+      const complete = structural.every(i => i !== null) && new Set(structural).size === structural.length;
+      if (complete) continue;
+      items.forEach((d, i) => { d.row = { index: i, count: items.length, by: 'sequence' }; });
     }
   }
 
@@ -825,6 +859,7 @@
     matchAll(descs, prof);
     for (const d of descs) resolveKey(d, prof);
     computeRows(descs);
+    finalizeListRows(descs);
     return { prof, descs };
   }
 
